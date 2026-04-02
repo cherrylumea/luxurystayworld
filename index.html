@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+
+<!-- ══ SEO META — KEYWORD RICH ══ -->
+<title>LuxuryStayWorld — Private Villa Collection · Italy · Greece · Japan · Bali · Maldives · French Riviera</title>
+<meta name="description" content="LuxuryStayWorld is an invitation-only editorial platform curating the world's most exceptional private villas and luxury stays. Italy, Amalfi Coast, Mykonos, Bali, Maldives, French Riviera, Tuscany, Kyoto. Apply to feature your property."/>
+<meta name="keywords" content="luxury villa rental Italy, private villa Amalfi Coast, luxury stay Mykonos, exclusive villa Bali, private villa Maldives, luxury villa French Riviera, Tuscany villa rental, luxury villa Kyoto Japan, private estate rental, curated luxury villas, luxury villa collection, boutique villa rental worldwide, private villa with chef, exclusive villa rental Europe, luxury holiday rental Asia, St Barts villa rental, luxury villa Croatia, Mallorca luxury villa, luxury property worldwide, ultra luxury villa collection"/>
+
+<!-- Open Graph -->
+<meta property="og:title" content="LuxuryStayWorld — A Private Global Collection"/>
+<meta property="og:description" content="The world's most exceptional private villas and estates. Invitation only. Editorial standard. No algorithms."/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://www.luxurystaybrazil.com"/>
+
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=DM+Sans:opsz,wght@9..40,200;9..40,300;9..40,400&display=swap" rel="stylesheet"/>
+
+<!-- EmailJS SDK -->
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script type="text/javascript">
+   (function(){
+      emailjs.init({
+        publicKey: "YOUR_EMAILJS_PUBLIC_KEY",
+      });
+   })();
+</script>
+
+<style>
+/* ═══════════════════════════════════
+   DESIGN TOKENS
+═══════════════════════════════════ */
+:root{
+  --ink:#0E0C0A;
+  --ink2:#181410;
+  --ink3:#221C16;
+  --bark:#4A3020;
+  --terra:#6E4E30;
+  --stone:#8C7460;
+  --mist:#B8A48C;
+  --sand:#D4BFA4;
+  --warm:#E8D8C0;
+  --cream:#F4EDE2;
+  --white:#FAF6F0;
+  --gold:#C09A52;
+  --gold2:#D4AE6C;
+  --gold3:#E8C880;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'DM Sans','Helvetica Neue',sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --ease2:cubic-bezier(.16,1,.3,1);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{font-size:16px;scroll-behavior:smooth;}
+body{
+  background:var(--ink);color:var(--cream);
+  font-family:var(--sans);font-weight:300;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+img{display:block;width:100%;height:100%;object-fit:cover;}
+a{text-decoration:none;color:inherit;}
+
+/* ═══════════════════════════════════
+   ANIMATIONS
+═══════════════════════════════════ */
+@keyframes kBurn{from{transform:scale(1.06);}to{transform:scale(1);}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:none;}}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+@keyframes tickScroll{to{transform:translateX(-50%);}}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+@keyframes lineGrow{from{transform:scaleY(0);}to{transform:scaleY(1);}}
+@keyframes orb{
+  0%{transform:translate(0,0) scale(1);}
+  33%{transform:translate(40px,-20px) scale(1.1);}
+  66%{transform:translate(-20px,30px) scale(.95);}
+  100%{transform:translate(0,0) scale(1);}
+}
+
+.a1{animation:fadeUp .9s .1s var(--ease2) both;}
+.a2{animation:fadeUp .9s .25s var(--ease2) both;}
+.a3{animation:fadeUp .9s .4s var(--ease2) both;}
+.a4{animation:fadeUp .9s .55s var(--ease2) both;}
+.a5{animation:fadeUp .9s .7s var(--ease2) both;}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .75s var(--ease),transform .75s var(--ease);}
+.reveal.visible{opacity:1;transform:none;}
+.reveal-l{opacity:0;transform:translateX(-24px);transition:opacity .75s var(--ease),transform .75s var(--ease);}
+.reveal-l.visible{opacity:1;transform:none;}
+.reveal-r{opacity:0;transform:translateX(24px);transition:opacity .75s var(--ease),transform .75s var(--ease);}
+.reveal-r.visible{opacity:1;transform:none;}
+
+/* ═══════════════════════════════════
+   NAV
+═══════════════════════════════════ */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  height:68px;
+  display:grid;grid-template-columns:auto 1fr auto;align-items:center;
+  padding:0 52px;gap:40px;
+  background:transparent;
+  border-bottom:1px solid transparent;
+  backdrop-filter:blur(0);
+  transition:background .5s,border-color .5s,backdrop-filter .5s;
+}
+nav.scrolled{
+  background:rgba(14,12,10,.96);
+  border-color:rgba(192,154,82,.1);
+  backdrop-filter:blur(24px);
+  -webkit-backdrop-filter:blur(24px);
+}
+.nav-logo{
+  display:flex;flex-direction:column;gap:2px;cursor:pointer;
+}
+.nav-logo-name{
+  font-family:var(--serif);font-size:17px;font-weight:400;letter-spacing:.06em;
+  color:var(--cream);line-height:1;
+}
+.nav-logo-name em{font-style:italic;color:var(--gold);}
+.nav-logo-sub{
+  font-size:7px;font-weight:200;letter-spacing:.42em;text-transform:uppercase;
+  color:rgba(192,154,82,.4);
+}
+.nav-links{
+  display:flex;align-items:center;justify-content:center;gap:36px;
+}
+.nav-link{
+  font-size:10px;font-weight:300;letter-spacing:.2em;text-transform:uppercase;
+  color:rgba(244,237,226,.5);position:relative;padding-bottom:1px;transition:color .2s;cursor:pointer;
+}
+.nav-link::after{
+  content:'';position:absolute;bottom:-1px;left:0;width:0;height:.5px;
+  background:var(--gold);transition:width .3s var(--ease);
+}
+.nav-link:hover{color:var(--cream);}
+.nav-link:hover::after{width:100%;}
+.nav-cta{
+  font-size:9.5px;font-weight:300;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--ink);background:var(--gold);padding:10px 22px;border-radius:1px;
+  cursor:pointer;transition:background .2s;white-space:nowrap;
+}
+.nav-cta:hover{background:var(--gold2);}
+.nav-ham{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px;}
+.nav-ham span{display:block;width:20px;height:.8px;background:var(--cream);transition:all .3s;}
+
+/* Hero */
+.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;overflow:hidden;}
+.hero-orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.12;pointer-events:none;animation:orb 18s ease-in-out infinite;}
+.orb1{width:500px;height:500px;background:radial-gradient(circle,#C09A52,transparent 70%);top:-100px;right:-100px;}
+.orb2{width:350px;height:350px;background:radial-gradient(circle,#8C7460,transparent 70%);bottom:100px;left:-50px;animation-delay:-6s;}
+.hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1552733407-5d5c46c3bb3b?w=1800&q=88') center 45%/cover;animation:kBurn 10s var(--ease) forwards;}
+.hero-veil{position:absolute;inset:0;background:linear-gradient(160deg, rgba(14,12,10,.88) 0%, rgba(14,12,10,.6) 40%, rgba(14,12,10,.5) 60%, rgba(14,12,10,.85) 100%);}
+.hero-content{position:relative;flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:120px 48px 80px;}
+.hero-kicker{display:inline-flex;align-items:center;gap:12px;margin-bottom:28px;font-size:9px;letter-spacing:.42em;text-transform:uppercase;color:rgba(192,154,82,.65);}
+.hero-kicker-line{width:28px;height:.5px;background:rgba(192,154,82,.35);}
+.hero-title{font-family:var(--serif);font-size:clamp(44px,7.5vw,96px);font-weight:300;color:var(--cream);line-height:.95;margin-bottom:20px;}
+.hero-title em{font-style:italic;color:rgba(244,237,226,.45);}
+.hero-tagline{font-family:var(--serif);font-size:clamp(14px,1.8vw,20px);font-weight:300;font-style:italic;color:rgba(200,185,165,.55);max-width:560px;line-height:1.6;margin-bottom:48px;}
+.hero-destinations{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:48px;}
+.dest-chip{font-size:9.5px;font-weight:200;letter-spacing:.18em;text-transform:uppercase;padding:6px 16px;border:1px solid rgba(192,154,82,.18);border-radius:20px;color:rgba(192,154,82,.55);}
+.hero-actions{display:flex;align-items:center;gap:20px;flex-wrap:wrap;justify-content:center;}
+.btn-gold{font-size:10px;font-weight:300;letter-spacing:.22em;text-transform:uppercase;color:var(--ink);background:var(--gold);padding:16px 36px;border-radius:1px;cursor:pointer;border:none;transition:background .2s;display:inline-flex;align-items:center;gap:10px;}
+.btn-gold:hover{background:var(--gold2);}
+.btn-ghost{font-size:10px;font-weight:300;letter-spacing:.22em;text-transform:uppercase;color:rgba(244,237,226,.5);cursor:pointer;display:inline-flex;align-items:center;gap:9px;background:none;border:none;}
+.hero-bottom-strip{position:relative;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 80px 40px;gap:24px;}
+.hero-stat-mini{text-align:center;}
+.hero-stat-mini-num{font-family:var(--serif);font-size:32px;font-weight:300;color:var(--gold);}
+.hero-stat-mini-lbl{font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:rgba(192,154,82,.4);}
+.hero-scroll-cue{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:8.5px;letter-spacing:.32em;text-transform:uppercase;color:rgba(192,154,82,.3);}
+.scroll-bar{width:.5px;height:36px;background:rgba(192,154,82,.15);position:relative;overflow:hidden;}
+.scroll-bar::after{content:'';position:absolute;top:0;left:0;right:0;height:50%;background:rgba(192,154,82,.5);animation:scrollA 1.8s ease-in-out infinite;}
+@keyframes scrollA{0%{top:0;opacity:1;}100%{top:100%;opacity:0;}}
+.ticker{overflow:hidden;border-top:1px solid rgba(192,154,82,.1);border-bottom:1px solid rgba(192,154,82,.1);background:rgba(255,255,255,.025);padding:13px 0;}
+.ticker-track{display:flex;gap:0;white-space:nowrap;animation:tickScroll 32s linear infinite;}
+.tick-item{display:inline-flex;align-items:center;gap:10px;padding:0 32px;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:rgba(192,154,82,.4);}
+.tick-dot{width:2.5px;height:2.5px;border-radius:50%;background:var(--gold);}
+.statement{padding:120px 80px;display:grid;grid-template-columns:1fr 1fr;gap:96px;align-items:center;}
+.statement-left .eyebrow{font-size:9.5px;letter-spacing:.38em;text-transform:uppercase;color:var(--terra);margin-bottom:20px;}
+.statement-title{font-family:var(--serif);font-size:clamp(32px,4.5vw,58px);font-weight:300;color:var(--cream);line-height:1.08;margin-bottom:32px;}
+.statement-rule{width:44px;height:.5px;background:var(--gold);margin-bottom:32px;}
+.statement-body{font-size:14.5px;font-weight:300;color:rgba(184,164,140,.65);line-height:1.95;margin-bottom:16px;}
+.statement-right{display:flex;flex-direction:column;gap:0;}
+.s-stat{padding:28px 0;border-bottom:1px solid rgba(192,154,82,.1);display:grid;grid-template-columns:96px 1fr;gap:24px;align-items:start;}
+.s-stat:first-child{border-top:1px solid rgba(192,154,82,.1);}
+.s-num{font-family:var(--serif);font-size:44px;font-weight:300;color:var(--gold);}
+.s-label{font-size:13px;font-weight:400;color:var(--cream);margin-bottom:5px;}
+.s-desc{font-size:11.5px;font-weight:300;color:rgba(184,164,140,.5);}
+.destinations{padding:0 80px 96px;}
+.dest-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:48px;padding-bottom:24px;border-bottom:1px solid rgba(192,154,82,.1);}
+.dest-eyebrow{font-size:9.5px;letter-spacing:.38em;text-transform:uppercase;color:var(--terra);margin-bottom:14px;}
+.dest-title{font-family:var(--serif);font-size:clamp(26px,3.5vw,44px);font-weight:300;color:var(--cream);}
+.dest-note{font-size:12px;font-weight:300;color:rgba(184,164,140,.4);max-width:260px;text-align:right;}
+.dest-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+.dest-card{position:relative;overflow:hidden;border-radius:1px;background:rgba(255,255,255,.03);border:1px solid rgba(192,154,82,.08);transition:border-color .3s,transform .4s var(--ease);}
+.dest-card:hover{border-color:rgba(192,154,82,.25);transform:translateY(-4px);}
+.dest-card.large{grid-column:span 2;grid-row:span 2;}
+.dest-card.large .dest-card-img{height:420px;}
+.dest-card:not(.large) .dest-card-img{height:200px;}
+.dest-card-img{width:100%;overflow:hidden;}
+.dest-card-img img{transition:transform .8s var(--ease);width:100%;height:100%;object-fit:cover;}
+.dest-card:hover .dest-card-img img{transform:scale(1.08);}
+.dest-img-veil{position:absolute;inset:0;background:linear-gradient(to top,rgba(14,12,10,.8) 0%,transparent 55%);}
+.dest-info{position:absolute;bottom:0;left:0;right:0;padding:20px 22px;}
+.dest-region{font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:rgba(192,154,82,.7);margin-bottom:6px;}
+.dest-name{font-family:var(--serif);font-size:clamp(18px,2vw,24px);font-weight:400;color:var(--cream);}
+.dest-name em{font-style:italic;}
+.dest-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;}
+.dest-tag{font-size:8.5px;letter-spacing:.15em;text-transform:uppercase;padding:3px 9px;background:rgba(14,12,10,.5);border:1px solid rgba(192,154,82,.15);border-radius:20px;color:rgba(192,154,82,.6);}
+.dest-soon{position:absolute;top:14px;right:14px;font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;padding:4px 10px;background:rgba(14,12,10,.6);border-radius:20px;border:1px solid rgba(192,154,82,.2);color:rgba(192,154,82,.55);backdrop-filter:blur(8px);}
+.spread{display:grid;grid-template-columns:1fr 1fr;min-height:600px;}
+.spread-img{position:relative;overflow:hidden;}
+.spread-img img{transition:transform 8s linear;width:100%;height:100%;object-fit:cover;}
+.spread-img:hover img{transform:scale(1.04);}
+.spread-text{padding:88px 80px;background:var(--ink2);display:flex;flex-direction:column;justify-content:center;}
+.spread-eyebrow{font-size:9.5px;letter-spacing:.38em;text-transform:uppercase;color:var(--terra);margin-bottom:20px;}
+.spread-title{font-family:var(--serif);font-size:clamp(24px,3.2vw,42px);font-weight:300;color:var(--cream);margin-bottom:24px;}
+.spread-body{font-size:14px;font-weight:300;color:rgba(184,164,140,.65);line-height:1.9;margin-bottom:16px;}
+.spread-pull{border-left:2px solid var(--gold);padding-left:20px;margin:28px 0;font-family:var(--serif);font-size:clamp(16px,1.8vw,20px);font-style:italic;color:var(--stone);}
+.spread.alt .spread-img{order:2;}
+.spread.alt .spread-text{order:1;background:var(--ink3);}
+.apart{padding:112px 80px;background:var(--ink);}
+.apart-header{margin-bottom:64px;}
+.apart-eyebrow{font-size:9.5px;letter-spacing:.38em;text-transform:uppercase;color:var(--terra);margin-bottom:16px;}
+.apart-title{font-family:var(--serif);font-size:clamp(28px,4vw,52px);font-weight:300;color:var(--cream);max-width:680px;}
+.apart-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(192,154,82,.07);}
+.apart-cell{padding:44px 36px;background:var(--ink);}
+.apart-icon{width:44px;height:44px;border-radius:1px;background:rgba(192,154,82,.08);border:1px solid rgba(192,154,82,.15);display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:20px;}
+.apart-name{font-family:var(--serif);font-size:20px;font-weight:400;color:var(--cream);margin-bottom:12px;}
+.apart-desc{font-size:12.5px;font-weight:300;color:rgba(184,164,140,.55);line-height:1.85;}
+.proof{padding:100px 80px;background:var(--bark);position:relative;}
+.proof-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.05);}
+.proof-stat{background:rgba(74,48,32,.6);padding:36px 24px;text-align:center;}
+.proof-num{font-family:var(--serif);font-size:36px;font-weight:300;color:var(--gold);}
+.mexico-partners{padding:100px 80px;background:linear-gradient(145deg,#1a1410 0%,var(--ink) 100%);border-top:1px solid rgba(192,154,82,.1);border-bottom:1px solid rgba(192,154,82,.1);}
+.mexico-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:48px;}
+.partner-card{background:rgba(14,12,10,.65);border:1px solid rgba(192,154,82,.15);border-radius:2px;padding:36px 28px;transition:transform .3s var(--ease);}
+.partner-card:hover{transform:translateY(-5px);border-color:rgba(192,154,82,.35);}
+.partner-icon{font-size:32px;margin-bottom:20px;color:var(--gold);}
+.partner-name{font-family:var(--serif);font-size:24px;font-weight:400;color:var(--cream);margin-bottom:12px;}
+.partner-desc{font-size:13px;font-weight:300;color:rgba(184,164,140,.6);line-height:1.7;margin-bottom:20px;}
+.partner-contact{font-size:12px;font-weight:300;color:var(--gold);}
+.outreach{padding:100px 80px;background:var(--ink);display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+.regions{display:flex;flex-direction:column;}
+.region-row{display:flex;align-items:center;gap:20px;padding:14px 0;border-bottom:.5px solid rgba(192,154,82,.08);}
+.region-flag{font-size:18px;width:28px;}
+.region-info{flex:1;}
+.region-name{font-size:13px;font-weight:400;color:var(--cream);}
+.region-status{font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;padding:3px 10px;border-radius:20px;}
+.status-open{background:rgba(34,100,34,.15);color:rgba(100,180,100,.6);border:1px solid rgba(34,100,34,.2);}
+.apply-section{display:grid;grid-template-columns:1fr 1fr;min-height:100vh;}
+.apply-left{position:relative;overflow:hidden;}
+.apply-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=1200&q=88') center/cover;}
+.apply-veil{position:absolute;inset:0;background:linear-gradient(155deg,rgba(78,48,32,.78) 0%,rgba(14,12,10,.6) 100%);}
+.apply-left-content{position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding:72px;}
+.apply-right{background:var(--cream);display:flex;flex-direction:column;justify-content:center;padding:80px 72px;}
+.form-body{display:flex;flex-direction:column;gap:16px;}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.ffield{display:flex;flex-direction:column;gap:6px;}
+.ffield label{font-size:8.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--stone);}
+.ffield input,.ffield select,.ffield textarea{font-family:var(--sans);font-size:13px;background:#F0E8DC;border:1px solid rgba(176,152,128,.35);padding:12px 15px;width:100%;}
+.form-submit{width:100%;font-family:var(--sans);font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--cream);background:var(--ink);padding:17px;border:none;cursor:pointer;}
+.form-success{display:none;text-align:center;padding:48px 0;}
+.seo-strip{padding:80px 80px;background:var(--ink2);}
+.seo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:40px;}
+footer{background:var(--bark);padding:72px 80px 52px;}
+.footer-brand{font-family:var(--serif);font-size:20px;font-weight:300;color:var(--cream);margin-bottom:10px;}
+.footer-tagline{font-size:12.5px;font-family:var(--serif);font-style:italic;color:rgba(192,154,82,.5);margin-bottom:16px;}
+.footer-note{font-size:11px;color:rgba(140,116,96,.35);}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:32px;padding-top:32px;border-top:1px solid rgba(192,154,82,.08);}
+.footer-copy{font-size:9.5px;color:rgba(220,205,180,.15);}
+.footer-soc{display:flex;gap:16px;}
+.footer-soc a{font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:rgba(220,205,180,.2);transition:color .22s;}
+.footer-soc a:hover{color:var(--gold);}
+.mob-overlay{display:none;position:fixed;inset:0;background:var(--ink);z-index:199;flex-direction:column;justify-content:center;align-items:center;}
+.mob-overlay.open{display:flex;}
+.mob-link{font-family:var(--serif);font-size:30px;font-weight:300;color:var(--cream);cursor:pointer;}
+.mob-close{position:absolute;top:20px;right:20px;font-size:22px;color:var(--stone);cursor:pointer;}
+@media(max-width:1100px){ .statement{grid-template-columns:1fr;padding:80px 48px;} .destinations{padding:0 48px 72px;} .dest-grid{grid-template-columns:repeat(2,1fr);} .apart-grid{grid-template-columns:1fr 1fr;} .proof-stats{grid-template-columns:1fr 1fr;} .outreach{grid-template-columns:1fr;} .apply-section{grid-template-columns:1fr;} .spread{grid-template-columns:1fr;} .seo-grid{grid-template-columns:1fr 1fr;} .mexico-grid{grid-template-columns:1fr 1fr;} nav .nav-links{display:none;} .nav-cta{display:none;} .nav-ham{display:flex;} }
+@media(max-width:640px){ .dest-grid{grid-template-columns:1fr;} .apart-grid{grid-template-columns:1fr;} .proof-stats{grid-template-columns:1fr 1fr;} .mexico-grid{grid-template-columns:1fr;} .seo-grid{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+<div class="mob-overlay" id="mobNav"><div class="mob-close" onclick="closeMob()">✕</div><div class="mob-link" onclick="s('destinations');closeMob()">Destinations</div><div class="mob-link" onclick="s('apart');closeMob()">Why Us</div><div class="mob-link" onclick="s('apply');closeMob()">Apply to Feature</div></div>
+
+<nav id="hdr"><div class="nav-logo" onclick="window.scrollTo({top:0,behavior:'smooth'})"><div class="nav-logo-name">Luxury<em>Stay</em>World</div><div class="nav-logo-sub">A private global collection · Est. 2026</div></div><div class="nav-links"><span class="nav-link" onclick="s('destinations')">Destinations</span><span class="nav-link" onclick="s('apart')">Why Us</span><span class="nav-link" onclick="s('apply')">For Owners</span></div><button class="nav-cta" onclick="s('apply')">Apply to Feature</button><div class="nav-ham" onclick="openMob()"><span></span><span></span><span></span></div></nav>
+
+<!-- Hero -->
+<section class="hero"><div class="orb1 hero-orb"></div><div class="orb2 hero-orb"></div><div class="hero-bg"></div><div class="hero-veil"></div><div class="hero-content"><div class="hero-kicker a1"><div class="hero-kicker-line"></div>LuxuryStayBrazil.com · Global Private Collection · 2026<div class="hero-kicker-line"></div></div><h1 class="hero-title a2">The world's finest<br>private villas.<br><em>Selected. Not listed.</em></h1><p class="hero-tagline a3">An invitation-only editorial platform curating exceptional private villas and estates across the world's most sought-after destinations.</p><div class="hero-destinations a4"><span class="dest-chip">Amalfi Coast</span><span class="dest-chip">Tuscany</span><span class="dest-chip">Mykonos</span><span class="dest-chip">French Riviera</span><span class="dest-chip">Bali</span><span class="dest-chip">Maldives</span><span class="dest-chip">Kyoto</span><span class="dest-chip">St. Barts</span><span class="dest-chip">Mallorca</span></div><div class="hero-actions a5"><button class="btn-gold" onclick="s('apply')">Apply to Be Featured<svg width="14" height="7" fill="none" viewBox="0 0 14 7"><path d="M0 3.5h12M8.5 1l3 2.5-3 2.5" stroke="currentColor" stroke-width=".9"/></svg></button><button class="btn-ghost" onclick="s('destinations')">Explore destinations<svg width="14" height="7" fill="none" viewBox="0 0 14 7"><path d="M0 3.5h12M8.5 1l3 2.5-3 2.5" stroke="currentColor" stroke-width=".9"/></svg></button></div></div><div class="hero-bottom-strip"><div class="hero-stat-mini"><div class="hero-stat-mini-num">14</div><div class="hero-stat-mini-lbl">Destinations</div></div><div class="hero-scroll-cue"><span>Scroll</span><div class="scroll-bar"></div></div><div class="hero-stat-mini"><div class="hero-stat-mini-num">0%</div><div class="hero-stat-mini-lbl">Commission</div></div></div></section>
+
+<div class="ticker"><div class="ticker-track"><span class="tick-item"><div class="tick-dot"></div>Invitation Only</span><span class="tick-item"><div class="tick-dot"></div>Editorial Standard</span><span class="tick-item"><div class="tick-dot"></div>Italy · Greece · France · Japan · Bali · Maldives</span><span class="tick-item"><div class="tick-dot"></div>No Commissions · Ever</span><span class="tick-item"><div class="tick-dot"></div>Curated · Not Listed</span><span class="tick-item"><div class="tick-dot"></div>hello@luxurystayworld.com</span></div></div>
+
+<section class="statement"><div class="statement-left reveal-l"><div class="eyebrow">Who We Are</div><h2 class="statement-title">The most beautiful<br>places on earth,<br><em>found. Not searched.</em></h2><div class="statement-rule"></div><p class="statement-body">LuxuryStayWorld is an <strong>invitation-only editorial platform</strong> — a private, curated collection of the world's most architecturally and aesthetically outstanding private villas, estates, and luxury stays.</p><p class="statement-body">From a hilltop villa on the Amalfi Coast to a bamboo estate in Bali's jungle — <strong>we feature what moves us.</strong> Nothing else.</p></div><div class="statement-right reveal-r"><div class="s-stat"><div class="s-num"><em>1</em></div><div><div class="s-label">Standard. Applied everywhere.</div><div class="s-desc">One editorial test — does it move us? — applied equally across all destinations.</div></div></div><div class="s-stat"><div class="s-num">0%</div><div><div class="s-label">Commission. Forever.</div><div class="s-desc">No platform fees, no booking tax.</div></div></div></div></section>
+
+<section id="destinations" class="destinations"><div class="dest-header"><div><div class="dest-eyebrow">The Collection</div><h2 class="dest-title">Exceptional villas.<br><em>Across the world.</em></h2></div><div class="dest-note">Open for founding applications.</div></div><div class="dest-grid"><div class="dest-card large"><div class="dest-card-img"><img src="https://images.unsplash.com/photo-1537953773345-d172ccf13cf4?w=900&q=85" alt="Luxury villa Italy Amalfi Coast Tuscany"/></div><div class="dest-img-veil"></div><div class="dest-info"><div class="dest-region">Southern Europe</div><div class="dest-name">Italy — <em>Amalfi & Tuscany</em></div><div class="dest-tags"><span class="dest-tag">Private Villa</span><span class="dest-tag">Chef Included</span><span class="dest-tag">Vineyard Estates</span></div></div></div><div class="dest-card"><div class="dest-card-img"><img src="https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?w=700&q=82" alt="Luxury villa Greece Mykonos"/></div><div class="dest-img-veil"></div><div class="dest-info"><div class="dest-region">Mediterranean</div><div class="dest-name">Greece — <em>Mykonos & Santorini</em></div><div class="dest-tags"><span class="dest-tag">Clifftop Villas</span><span class="dest-tag">Infinity Pool</span></div></div></div><div class="dest-card"><div class="dest-card-img"><img src="https://images.unsplash.com/photo-1602343168117-bb8ffe3e2e9f?w=700&q=82" alt="Luxury villa Bali jungle retreat"/></div><div class="dest-img-veil"></div><div class="dest-info"><div class="dest-region">Southeast Asia</div><div class="dest-name">Bali, <em>Indonesia</em></div><div class="dest-tags"><span class="dest-tag">Jungle Retreat</span><span class="dest-tag">Rice Terrace</span></div></div></div><div class="dest-card"><div class="dest-card-img"><img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=700&q=82" alt="Luxury villa French Riviera"/></div><div class="dest-img-veil"></div><div class="dest-info"><div class="dest-region">Western Europe</div><div class="dest-name">France — <em>Riviera & Provence</em></div><div class="dest-tags"><span class="dest-tag">Seaside Estate</span><span class="dest-tag">Vineyard</span></div></div></div><div class="dest-card"><div class="dest-card-img"><img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=700&q=82" alt="Luxury villa Japan Kyoto"/></div><div class="dest-img-veil"></div><div class="dest-info"><div class="dest-region">East Asia</div><div class="dest-name">Japan — <em>Kyoto & Hokkaido</em></div><div class="dest-tags"><span class="dest-tag">Ryokan</span><span class="dest-tag">Private Estate</span></div></div></div><div class="dest-card"><div class="dest-card-img"><img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=700&q=82" alt="Luxury villa Maldives overwater"/></div><div class="dest-img-veil"></div><div class="dest-info"><div class="dest-region">Indian Ocean</div><div class="dest-name">The <em>Maldives</em></div><div class="dest-tags"><span class="dest-tag">Private Island</span><span class="dest-tag">Overwater Villa</span></div></div><div class="dest-soon">Inviting Now</div></div><div class="dest-card"><div class="dest-card-img"><img src="https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?w=700&q=82" alt="Luxury villa St Barts Caribbean"/></div><div class="dest-img-veil"></div><div class="dest-info"><div class="dest-region">Caribbean</div><div class="dest-name">St. Barts & <em>Turks & Caicos</em></div><div class="dest-tags"><span class="dest-tag">Beachfront</span><span class="dest-tag">Private Estate</span></div></div></div><div class="dest-card"><div class="dest-card-img"><img src="https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?w=700&q=82" alt="Luxury villa Spain Mallorca"/></div><div class="dest-img-veil"></div><div class="dest-info"><div class="dest-region">Iberian Peninsula</div><div class="dest-name">Spain — <em>Mallorca & Ibiza</em></div><div class="dest-tags"><span class="dest-tag">Mediterranean Villa</span><span class="dest-tag">Private Pool</span></div></div></div></div></section>
+
+<div class="spread reveal"><div class="spread-img"><img src="https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?w=900&q=88" alt="Luxury villa editorial feature"/></div><div class="spread-text"><div class="spread-eyebrow">The Platform</div><h2 class="spread-title">Not a marketplace.<br>An editorial <em>home.</em></h2><p class="spread-body">We feature. Every property receives bespoke editorial treatment: narrative, architecture, provenance, material story.</p><div class="spread-pull">"The kind of guests who stay two weeks, not two nights — and return."</div></div></div>
+
+<div class="spread alt reveal"><div class="spread-img"><img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=900&q=88" alt="Luxury traveler audience"/></div><div class="spread-text"><div class="spread-eyebrow">The Audience</div><h2 class="spread-title">High-net-worth travelers<br>who research before<br>they <em>arrive.</em></h2><p class="spread-body">Our audience are the 72% of HNW travelers who increase luxury travel spending. They discover properties through editorial curation.</p></div></div>
+
+<section class="apart" id="apart"><div class="apart-header"><div class="apart-eyebrow">Why LuxuryStayWorld</div><h2 class="apart-title">Six things a booking platform<br>will <em>never offer.</em></h2></div><div class="apart-grid"><div class="apart-cell"><div class="apart-icon">◈</div><div class="apart-name">Curated.<br><em>Not listed.</em></div><div class="apart-desc">Inclusion is earned, not paid for.</div></div><div class="apart-cell"><div class="apart-icon">✦</div><div class="apart-name">Editorial storytelling.<br><em>Not spec sheets.</em></div><div class="apart-desc">We write the narrative.</div></div><div class="apart-cell"><div class="apart-icon">◬</div><div class="apart-name">Direct contact.<br><em>Always.</em></div><div class="apart-desc">Inquiries go directly to the owner.</div></div><div class="apart-cell"><div class="apart-icon">∞</div><div class="apart-name">Free.<br><em>Permanently.</em></div><div class="apart-desc">Founding members pay nothing.</div></div><div class="apart-cell"><div class="apart-icon">⬡</div><div class="apart-name">Cultural intelligence.<br><em>Built in.</em></div><div class="apart-desc">Authentic cultural context.</div></div><div class="apart-cell"><div class="apart-icon">◇</div><div class="apart-name">Founding status.<br><em>Permanent legacy.</em></div><div class="apart-desc">First properties set the standard.</div></div></div></section>
+
+<section class="proof"><div class="proof-inner"><div class="proof-eyebrow">The Market Opportunity</div><h2 class="proof-title">The audience is <em>already there.</em></h2><div class="proof-stats"><div class="proof-stat"><div class="proof-num">72%</div><div class="proof-lbl">Plan to increase spend</div></div><div class="proof-stat"><div class="proof-num">#1</div><div class="proof-lbl">Italy · Top destination</div></div><div class="proof-stat"><div class="proof-num">90%</div><div class="proof-lbl">Wellness factor</div></div><div class="proof-stat"><div class="proof-num">3×</div><div class="proof-lbl">Longer editorial stays</div></div></div></div></section>
+
+<section class="mexico-partners"><div class="mexico-inner"><div class="mexico-header reveal"><div class="mexico-eyebrow">Exclusive Network</div><h2 class="mexico-title">Our Mexico <em>Real Estate Partners</em></h2></div><div class="mexico-grid"><div class="partner-card reveal"><div class="partner-icon">🌵</div><div class="partner-name">Baja Collection</div><div class="partner-desc">Curated oceanfront estates in Cabo San Lucas & East Cape. Specializing in ultra-private villas with dedicated concierge.</div><div class="partner-contact">Inquiries: hello@luxurystayworld.com</div></div><div class="partner-card reveal"><div class="partner-icon">🏝️</div><div class="partner-name">Riviera Maya Alliance</div><div class="partner-desc">Authentic luxury properties from Tulum to Playa del Carmen. Beachfront sanctuaries, jungle retreats, wellness-focused estates.</div><div class="partner-contact">Inquiries: hello@luxurystayworld.com</div></div><div class="partner-card reveal"><div class="partner-icon">⛰️</div><div class="partner-name">San Miguel Heritage</div><div class="partner-desc">Colonial haciendas and modernist villas in San Miguel de Allende. UNESCO world heritage surroundings, artisanal luxury.</div><div class="partner-contact">Inquiries: hello@luxurystayworld.com</div></div></div></div></section>
+
+<section class="outreach"><div class="outreach-left"><div class="eyebrow">Global Reach</div><h2>Exceptional properties<br>in every corner<br>of the <em>world.</em></h2><p>All outreach is conducted from <strong>hello@luxurystayworld.com</strong> — the only platform in the world whose editorial standard is its only currency.</p></div><div class="reveal-r"><div class="regions"><div class="region-row"><div class="region-flag">🇮🇹</div><div class="region-info"><div class="region-name">Italy</div></div><div class="region-status status-open">Open</div></div><div class="region-row"><div class="region-flag">🇬🇷</div><div class="region-info"><div class="region-name">Greece</div></div><div class="region-status status-open">Open</div></div><div class="region-row"><div class="region-flag">🇫🇷</div><div class="region-info"><div class="region-name">France</div></div><div class="region-status status-open">Open</div></div><div class="region-row"><div class="region-flag">🇯🇵</div><div class="region-info"><div class="region-name">Japan</div></div><div class="region-status status-open">Open</div></div><div class="region-row"><div class="region-flag">🇮🇩</div><div class="region-info"><div class="region-name">Bali</div></div><div class="region-status status-open">Open</div></div></div></div></section>
+
+<section class="apply-section" id="apply"><div class="apply-left"><div class="apply-bg"></div><div class="apply-veil"></div><div class="apply-left-content"><div class="apply-eyebrow">Founding Collection · 2026 — Global</div><h2 class="apply-quote">Does your property<br>belong in the world's<br>most <em>selective</em><br>collection?</h2><div class="apply-perks"><div class="aperk"><div class="pmark"></div>Permanent editorial feature</div><div class="aperk"><div class="pmark"></div>Free, forever</div><div class="aperk"><div class="pmark"></div>Direct inquiries from HNW travelers</div></div><div class="email-badge"><div class="email-badge-icon">✉</div><div class="email-badge-text">Applications via<br><strong>hello@luxurystayworld.com</strong></div></div></div></div>
+<div class="apply-right"><div class="form-header"><div class="form-eyebrow">Apply Now · Worldwide</div><h3 class="form-title">Tell us about<br>your <em>property.</em></h3><p class="form-subtitle">We read every application personally. We respond within three days.</p></div>
+<form class="form-body" id="applyForm" onsubmit="submitForm(event)" novalidate><div class="frow"><div class="ffield"><label>Your Name</label><input type="text" placeholder="Maria Rossi" required/></div><div class="ffield"><label>Property Name</label><input type="text" placeholder="Villa Amalfi" required/></div></div><div class="frow"><div class="ffield"><label>Destination / Country</label><input type="text" placeholder="Amalfi Coast, Italy" required/></div><div class="ffield"><label>Property Type</label><select><option value="" disabled selected>Select type</option><option>Private Villa</option><option>Estate / Compound</option></select></div></div><div class="ffield"><label>Contact Email</label><input type="email" placeholder="hello@yourproperty.com" required/></div><div class="ffield"><label>Website or Instagram (optional)</label><input type="text" placeholder="yourproperty.com"/></div><div class="ffield"><label>What makes it exceptional?</label><textarea rows="3" placeholder="Architecture, setting, design story..."></textarea></div><button type="submit" class="form-submit" id="submitBtn"><span id="submitLbl">Submit My Application</span></button><p class="form-note">hello@luxurystayworld.com · We respond within 3 days</p></form>
+<div class="form-success" id="applySuccess"><div class="success-glyph">✦</div><h3>Thank you.</h3><p>We'll review your application and respond personally within three days from hello@luxurystayworld.com</p><button class="form-submit" style="max-width:240px;margin:0 auto;" onclick="window.scrollTo({top:0,behavior:'smooth'})">Back to Top</button></div></div></section>
+
+<section class="seo-strip"><div class="reveal"><h2 class="seo-heading">The world's finest private villas,<br><em>by destination.</em></h2></div><div class="seo-grid"><div class="seo-col"><h4>Europe — <em>Private Villas</em></h4><p>Luxury villa rentals across Italy, Greece, France, Spain.</p></div><div class="seo-col"><h4>Asia & Pacific — <em>Luxury Stays</em></h4><p>Luxury private villas across Bali, Japan, Maldives.</p></div><div class="seo-col"><h4>Caribbean & Americas — <em>Private Estates</em></h4><p>Exclusive private villa rentals in St. Barts, Mexico, Turks & Caicos.</p></div></div></section>
+
+<footer><div><div class="footer-brand">Luxury<em>Stay</em>World</div><div class="footer-tagline">A private global collection of exceptional stays.</div><div class="footer-note">Founding global collection open. Inquiries: hello@luxurystayworld.com</div></div><div class="footer-bottom"><div class="footer-copy">© 2026 LuxuryStayBrazil.com · All rights reserved</div><div class="footer-soc"><a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'}); return false;">Home</a></div></div></footer>
+
+<script>
+function s(id){ const el=document.getElementById(id); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); }
+function openMob(){ document.getElementById('mobNav').classList.add('open'); document.body.style.overflow='hidden'; }
+function closeMob(){ document.getElementById('mobNav').classList.remove('open'); document.body.style.overflow=''; }
+const io = new IntersectionObserver(e => { e.forEach(el => { if(el.isIntersecting){ el.target.classList.add('visible'); io.unobserve(el.target); } }); },{ threshold:0.07 });
+document.querySelectorAll('.reveal,.reveal-l,.reveal-r').forEach(el => io.observe(el));
+window.addEventListener('scroll',()=>document.getElementById('hdr').classList.toggle('scrolled',window.scrollY>60));
+
+function submitForm(e) {
+  e.preventDefault();
+  const btn = document.getElementById('submitBtn');
+  const lbl = document.getElementById('submitLbl');
+  const required = e.target.querySelectorAll('[required]');
+  let valid = true;
+  required.forEach(f => { if(!f.value.trim()){ valid=false; f.style.borderColor='rgba(180,80,60,.5)'; f.addEventListener('input',()=>f.style.borderColor='',{once:true}); } });
+  if(!valid) return;
+  
+  const name = e.target.querySelector('input[placeholder="Maria Rossi"]')?.value || '';
+  const property = e.target.querySelector('input[placeholder="Villa Amalfi"]')?.value || '';
+  const destination = e.target.querySelector('input[placeholder="Amalfi Coast, Italy"]')?.value || '';
+  const propType = e.target.querySelector('select')?.value || '';
+  const email = e.target.querySelector('input[type="email"]')?.value || '';
+  const website = e.target.querySelector('input[placeholder="yourproperty.com"]')?.value || '';
+  const description = e.target.querySelector('textarea')?.value || '';
+
+  lbl.textContent = 'Sending…';
+  btn.disabled = true;
+  
+  const templateParams = { from_name: name, property_name: property, destination: destination, property_type: propType, contact_email: email, website: website, description: description, reply_to: email };
+  
+  emailjs.send('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', templateParams)
+    .then(function(response) { document.getElementById('applyForm').style.display='none'; document.getElementById('applySuccess').style.display='block'; })
+    .catch(function(error) { alert("Form could not be sent. Please email hello@luxurystayworld.com"); lbl.textContent = 'Submit My Application'; btn.disabled = false; });
+}
+</script>
+</body>
+</html>
